@@ -148,7 +148,7 @@ public class MainActivity extends Activity {
             }
         });
 
-        webView.loadDataWithBaseURL(null, "<html><body style="background:#121212;color:#fff;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;font-size:64px;font-family:sans-serif">DHAYA</body></html>", "text/html", "UTF-8", null);
+        webView.loadDataWithBaseURL(null, "<html><body style='background:#121212;color:#fff;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;font-size:64px;font-family:sans-serif'>DHAYA</body></html>", "text/html", "UTF-8", null);
     }
 
     private void search() {
