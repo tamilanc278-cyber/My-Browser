@@ -1,6 +1,7 @@
 package com.mybrowser.app;
 
 import android.app.Activity;
+import android.view.Gravity;
 import android.os.Bundle;
 import android.graphics.Color;
 import android.view.View;
