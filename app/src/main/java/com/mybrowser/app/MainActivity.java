@@ -53,6 +53,9 @@ public class MainActivity extends Activity {
         go.setText("GO");
         top.addView(go);
 
+        Button more = new Button(this);
+        more.setText("\u22EE");
+        top.addView(more);
         root.addView(top);
 
         LinearLayout controls = new LinearLayout(this);
@@ -75,7 +78,6 @@ public class MainActivity extends Activity {
         bookmark.setText("★");
         controls.addView(bookmark);
 
-        root.addView(controls);
 
         webView = new WebView(this);
 
@@ -94,6 +96,23 @@ public class MainActivity extends Activity {
                 LinearLayout.LayoutParams.MATCH_PARENT, 0, 1));
 
         setContentView(root);
+
+        more.setOnClickListener(v -> {
+            PopupMenu pm = new PopupMenu(this, more);
+            pm.getMenu().add(0, 1, 0, "Back");
+            pm.getMenu().add(0, 2, 1, "Forward");
+            pm.getMenu().add(0, 3, 2, "Refresh");
+            pm.getMenu().add(0, 4, 3, "Bookmark");
+            pm.setOnMenuItemClickListener(item -> {
+                int id = item.getItemId();
+                if (id == 1) back.performClick();
+                else if (id == 2) forward.performClick();
+                else if (id == 3) refresh.performClick();
+                else if (id == 4) bookmark.performClick();
+                return true;
+            });
+            pm.show();
+        });
 
         go.setOnClickListener(v -> search());
 
@@ -129,7 +148,7 @@ public class MainActivity extends Activity {
             }
         });
 
-        webView.loadUrl("https://www.google.com");
+        webView.loadDataWithBaseURL(null, "<html><body style="background:#121212;color:#fff;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;font-size:64px;font-family:sans-serif">DHAYA</body></html>", "text/html", "UTF-8", null);
     }
 
     private void search() {
